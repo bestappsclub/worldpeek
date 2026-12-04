@@ -1,4 +1,7 @@
 // Worldpeek web: press Go, land on a random street. Mapillary (free client token, read-only by design) + Leaflet/OSM minimap.
+// The home is gosgapps.com/worldpeek/ (AdSense is verified there); the old GitHub Pages address forwards, keeping #imageId.
+if (location.hostname === 'bestappsclub.github.io') location.replace('https://gosgapps.com/worldpeek/' + location.hash);
+
 const TOKEN = 'MLY|29236569932661005|cadde6f0af328a1c1a7608901eac281c';
 const FIELDS = 'id,computed_geometry,is_pano,captured_at,creator';
 const $ = (id) => document.getElementById(id);
@@ -132,3 +135,20 @@ fetch('places.json').then((r) => r.json()).then((list) => {
   const id = location.hash.slice(1);
   /^\d+$/.test(id) ? openId(id) : go();
 });
+
+// ---- One ad, beside the viewer (bottom strip on phones). Never refreshed by Go or the slideshow.
+// AD_SLOT: a display ad unit id from AdSense (Ads › By ad unit). Empty → our own card until it's set.
+const AD_CLIENT = 'ca-pub-4700173493911987', AD_SLOT = '';
+(function ads() {
+  const rail = document.querySelector('.rail'), slot = $('adslot');
+  if (innerWidth <= 1000) rail.classList.add('mobile');
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (AD_SLOT && !local) {
+    slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+  } else {
+    rail.querySelector('.adlabel').textContent = 'More from GoSG Apps';
+    slot.innerHTML = `<a class="house" href="https://gosgapps.com/"><img src="https://gosgapps.com/worldpeek/icon.jpg" alt=""><b>Free apps by GoSG</b><span>Bus times, maps, holidays and more for iPhone.</span></a>`;
+  }
+  requestAnimationFrame(() => { viewer.resize(); map.invalidateSize(); });
+})();

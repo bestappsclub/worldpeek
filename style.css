@@ -12,7 +12,16 @@ select,.ghost { background:transparent; color:var(--text); border:1px solid var(
 select option { color:#000; }
 .opt { color:var(--dim); font-size:14px; display:flex; gap:5px; align-items:center; cursor:pointer; user-select:none; }
 .more { margin-left:auto; }
-main { position:relative; flex:1; min-height:0; }
+.stage { flex:1; min-height:0; display:flex; }
+main { position:relative; flex:1; min-width:0; min-height:0; }
+/* Ads sit beside the street view, never over it or next to Go (no accidental taps). */
+.rail { width:320px; flex:none; background:#0e1530; border-left:1px solid var(--line); padding:12px 10px; overflow:hidden; display:flex; flex-direction:column; gap:6px; }
+.adlabel { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+.adslot { min-height:250px; }
+.house { display:block; text-decoration:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+.house img { width:56px; height:56px; border-radius:12px; float:left; margin-right:12px; }
+.house b { display:block; font-size:16px; } .house span { color:var(--dim); font-size:13px; }
+@media (max-width:1000px) { .rail { display:none; } }
 #viewer { position:absolute; inset:0; }
 .status { position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); background:var(--card); padding:12px 18px; border-radius:12px; z-index:4; pointer-events:none; }
 .place { position:absolute; left:14px; bottom:14px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; z-index:4; max-width:min(70vw,420px); backdrop-filter:blur(8px); }
@@ -25,6 +34,11 @@ main { position:relative; flex:1; min-height:0; }
 .mapToggle { position:absolute; top:6px; right:6px; z-index:500; background:#fff; color:#111; border:0; border-radius:8px; width:28px; height:28px; cursor:pointer; }
 .toast { position:absolute; top:14px; left:50%; transform:translateX(-50%); background:var(--card); padding:8px 14px; border-radius:999px; z-index:6; }
 .foot { padding:6px 14px; font-size:12px; color:var(--dim); background:#0e1530; border-top:1px solid var(--line); }
+@media (max-width:1000px) {
+  .stage { flex-direction:column; }
+  .rail.mobile { display:flex; width:auto; height:auto; border-left:0; border-top:1px solid var(--line); padding:6px 10px 8px; }
+  .rail.mobile .adslot { min-height:50px; max-height:100px; }
+}
 @media (max-width:640px) {
   .opt { font-size:13px; } .more { display:none; }
   .mapbox { width:140px; height:110px; } .place { max-width:calc(100vw - 180px); } .where { font-size:15px; }
